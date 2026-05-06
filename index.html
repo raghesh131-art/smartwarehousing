@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Grain Warehouse</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-wheat-awn"></i>
+                <h1>Smart Grain Warehouse</h1>
+            </div>
+            <div class="status">
+                <span class="pulse-dot"></span>
+                <span id="last-updated">System Active - Waiting for data...</span>
+            </div>
+        </header>
+
+        <div class="cards-container">
+            <!-- Temperature Gauge -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Double V0</h2>
+                </div>
+                <div id="temp-chart" class="chart-container"></div>
+                <div class="gauge-labels">
+                    <span>0</span>
+                    <span>100</span>
+                </div>
+            </div>
+
+            <!-- Humidity Gauge -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Double V1</h2>
+                </div>
+                <div id="hum-chart" class="chart-container"></div>
+                <div class="gauge-labels">
+                    <span>0</span>
+                    <span>100</span>
+                </div>
+            </div>
+
+            <!-- CO2 Gauge -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Double V2</h2>
+                </div>
+                <div id="co2-chart" class="chart-container"></div>
+                <div class="gauge-labels">
+                    <span>0</span>
+                    <span>1024</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert-section" id="alert-banner">
+            <div class="alert-content">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <div>
+                    <h3>Alert! Threshold Exceeded</h3>
+                    <p id="alert-message">Aeration fans triggered.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
